@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Қадам AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#10131c;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:20px;background:#171d2b;
+ display:flex;align-items:center;gap:12px;
+ border-bottom:1px solid #30394c;
+}
+.logo{
+ background:#7357ed;padding:12px;
+ border-radius:14px;font-weight:bold;font-size:20px;
+}
+header h2{margin:0}
+header small{color:#a9b1c4}
+main{max-width:700px;margin:auto;padding:20px}
+.welcome{text-align:center;margin:65px 0 35px}
+.welcome h1{font-size:32px}
+.welcome p{color:#aab2c5}
+#chat{display:flex;flex-direction:column;gap:15px}
+.message{
+ padding:14px 17px;border-radius:16px;
+ max-width:90%;line-height:1.5;white-space:pre-wrap;
+}
+.user{background:#6751d8;align-self:flex-end}
+.ai{background:#20283a;align-self:flex-start}
+.bottom{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#151b29;padding:15px;
+ border-top:1px solid #30394c;
+}
+.inputbox{
+ max-width:700px;margin:auto;display:flex;gap:8px;
+}
+input{
+ flex:1;min-width:0;padding:16px;
+ border-radius:14px;border:1px solid #414b62;
+ background:#222b3e;color:white;font-size:16px;
+}
+button{
+ border:0;border-radius:13px;padding:14px 18px;
+ background:#765cf0;color:white;font-size:16px;
+}
+button:active{opacity:.7}
+.note{text-align:center;color:#8490a7;font-size:11px;margin-top:9px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">Қ</div>
+ <div>
+  <h2>Қадам AI</h2>
+  <small>Твой интеллектуальный помощник</small>
+ </div>
+</header>
+
+<main>
+ <div class="welcome" id="welcome">
+  <h1>Сәлем! 👋</h1>
+  <p>Добро пожаловать в Қадам AI.</p>
+  <p>Сделай первый шаг к своей цели!</p>
+ </div>
+ <div id="chat"></div>
+</main>
+
+<div class="bottom">
+ <div class="inputbox">
+  <input id="question" placeholder="Напиши сообщение..." />
+  <button onclick="sendMessage()">➤</button>
+ </div>
+ <div class="note">Қадам AI • Демонстрационный режим</div>
+</div>
+
+<script>
+const input=document.getElementById("question");
+const chat=document.getElementById("chat");
+
+function addMessage(text,type){
+ const div=document.createElement("div");
+ div.className="message "+type;
+ div.textContent=text;
+ chat.appendChild(div);
+ window.scrollTo(0,document.body.scrollHeight);
+}
+
+function sendMessage(){
+ const text=input.value.trim();
+ if(!text)return;
+
+ document.getElementById("welcome").style.display="none";
+ addMessage(text,"user");
+ input.value="";
+
+ let answer="Я Қадам AI! Сейчас я работаю в демонстрационном режиме. Скоро здесь появится полноценный искусственный интеллект. Расскажи подробнее, чем я могу помочь!";
+
+ if(text.toLowerCase().includes("привет"))
+ answer="Сәлем! 👋 Я Қадам AI. Рад приветствовать тебя! Чем могу помочь?";
+
+ if(text.toLowerCase().includes("как дела"))
+ answer="У меня всё отлично! Готов помогать тебе с новыми идеями и задачами. 😊";
+
+ if(text.toLowerCase().includes("кто ты"))
+ answer="Я Қадам AI — интеллектуальный помощник, созданный для обучения, творчества и развития!";
+
+ setTimeout(()=>addMessage(answer,"ai"),500);
+}
+
+input.addEventListener("keydown",e=>{
+ if(e.key==="Enter")sendMessage();
+});
+
+</script>
+</body>
+</html>
